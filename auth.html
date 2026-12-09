@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accedi · AM-GenER</title>
+  <script>/* tema prima del primo disegno, per evitare lampi */(function(){try{var p=localStorage.getItem('amg_theme')||'system';document.documentElement.dataset.theme=p==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    body { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; }
+    .side {
+      position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 36px 48px;
+      background: #070b17 url('assets/logo.jpg') center 38% / 78% no-repeat; border-right: 1px solid var(--line);
+    }
+    .side::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,11,23,.2) 40%, rgba(7,11,23,.95)); }
+    .side > * { position: relative; z-index: 1; }
+    .side blockquote { margin: 0; max-width: 440px; font-size: 20px; line-height: 1.45; font-weight: 500; }
+    .side blockquote span { display: block; margin-top: 12px; font-size: 14px; color: var(--muted); font-weight: 400; }
+    .wrap { position: relative; display: grid; place-items: center; padding: 40px 24px; }
+    .card { position: relative; z-index: 1; width: min(420px, 100%); }
+    .card h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -.02em; }
+    .card .sub { color: var(--muted); margin: 0 0 26px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; gap: 4px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--line); margin-bottom: 24px; }
+    .tabs button { padding: 9px; border-radius: 9px; border: none; background: none; color: var(--muted); font-weight: 600; cursor: pointer; }
+    .tabs button.on { background: var(--grad-soft); color: var(--text); box-shadow: inset 0 0 0 1px rgba(34,211,238,.3); }
+    form { display: grid; gap: 16px; }
+    .row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .err { color: var(--red); font-size: 13.5px; min-height: 1px; }
+    .ok { color: var(--green); font-size: 13.5px; }
+    .or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; margin: 6px 0; }
+    .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+    .social { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .demo { margin-top: 22px; padding: 12px 14px; border-radius: 12px; font-size: 13px; color: var(--text-2); background: rgba(251,191,36,.07); border: 1px solid rgba(251,191,36,.28); }
+    .corner { position: absolute; top: 18px; right: 20px; z-index: 2; }
+    [data-theme="light"] .side { --text: #e7edff; --muted: #9aa6c4; color: var(--text); }
+    .back { position: absolute; top: 24px; left: 24px; z-index: 2; font-size: 14px; color: var(--muted); }
+    .pw { position: relative; }
+    .pw button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 860px) { body { grid-template-columns: 1fr; } .side { display: none; } }
+  </style>
+</head>
+<body class="bg-orbs">
+  <aside class="side">
+    <a class="brand" href="index.html"><span class="logo-mark"></span><span>AM-<b>GenER</b></span></a>
+    <blockquote>“Dal testo al diagramma, dal diagramma allo schema logico, dallo schema al codice SQL.”
+      <span>Il tuo studio di progettazione database, sempre con te nel cloud.</span></blockquote>
+  </aside>
+
+  <section class="wrap">
+    <div class="bg-grid"></div>
+    <a class="back" href="index.html">← Torna alla home</a>
+    <button class="icon-btn theme-btn corner" type="button"></button>
+    <div class="card">
+      <h1 id="title">Bentornato</h1>
+      <p class="sub" id="subtitle">Accedi per ritrovare tutti i tuoi diagrammi ER.</p>
+
+      <div class="tabs" id="tabs">
+        <button data-mode="login" class="on">Accedi</button>
+        <button data-mode="signup">Registrati</button>
+      </div>
+
+      <form id="form" novalidate>
+        <div id="nameRow" hidden>
+          <label class="lbl" for="name">Nome</label>
+          <input class="input" id="name" autocomplete="name" placeholder="Come ti chiami?" />
+        </div>
+        <div id="emailRow">
+          <label class="lbl" for="email">Email</label>
+          <input class="input" id="email" type="email" autocomplete="email" placeholder="nome@esempio.it" required />
+        </div>
+        <div id="pwRow">
+          <label class="lbl" for="password">Password</label>
+          <div class="pw">
+            <input class="input" id="password" type="password" autocomplete="current-password" placeholder="Almeno 6 caratteri" required minlength="6" />
+            <button type="button" class="icon-btn" id="togglePw" title="Mostra password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <div class="row" id="forgotRow"><span></span><a href="#" id="forgot">Password dimenticata?</a></div>
+        <div class="err" id="err"></div>
+        <button class="btn btn-primary btn-lg" id="submit" type="submit">Accedi</button>
+      </form>
+
+      <div id="socialWrap">
+        <div class="or">oppure</div>
+        <div class="social">
+          <button class="btn" data-provider="google"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2-1.9 3.2-4.7 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Google</button>
+          <button class="btn" data-provider="github"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</button>
+        </div>
+      </div>
+
+      <div class="demo" id="demoNote" hidden>
+        <b>Modalità demo:</b> Supabase non è ancora configurato, quindi account e progetti restano salvati solo in questo browser. Inserisci URL e chiave in <code>js/config.js</code> per attivare il cloud.
+      </div>
+    </div>
+  </section>
+
+  <div id="toasts"></div>
+
+  <script type="module">
+    import { auth } from './js/store.js';
+    import { bindThemeButtons } from './js/theme.js';
+    bindThemeButtons();
+    const $ = (id) => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    let mode = params.get('mode') || 'login';
+
+    if (!auth.isCloud) { $('demoNote').hidden = false; $('socialWrap').hidden = true; }
+    else {
+      // mostra solo i login social attivati su Supabase (Authentication → Sign In / Providers)
+      $('socialWrap').hidden = true;
+      auth.providers().then(on => {
+        let any = false;
+        document.querySelectorAll('[data-provider]').forEach(b => { const ok = !!on[b.dataset.provider]; b.hidden = !ok; any ||= ok; });
+        $('socialWrap').hidden = !any;
+      }).catch(() => {});
+    }
+
+    const texts = {
+      login: ['Bentornato', 'Accedi per ritrovare tutti i tuoi diagrammi ER.', 'Accedi'],
+      signup: ['Crea il tuo account', 'Il tuo cloud personale per progetti ER, gratis.', 'Crea account'],
+      reset: ['Recupera password', 'Ti inviamo un link per impostarne una nuova.', 'Invia link'],
+      update: ['Nuova password', 'Scegli la nuova password per il tuo account.', 'Salva password'],
+    };
+
+    function setMode(m) {
+      mode = m;
+      const [t, s, b] = texts[m];
+      $('title').textContent = t; $('subtitle').textContent = s; $('submit').textContent = b;
+      $('nameRow').hidden = m !== 'signup';
+      $('emailRow').hidden = m === 'update';
+      $('pwRow').hidden = m === 'reset';
+      $('forgotRow').hidden = m !== 'login';
+      $('tabs').hidden = m === 'reset' || m === 'update';
+      $('password').autocomplete = m === 'login' ? 'current-password' : 'new-password';
+      document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.mode === m));
+      $('err').textContent = ''; $('err').className = 'err';
+    }
+    setMode(mode);
+
+    // già loggato? vai all'app
+    if (mode !== 'update' && await auth.user()) location.replace('app.html');
+
+    document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+    $('forgot').onclick = (e) => { e.preventDefault(); setMode('reset'); };
+    $('togglePw').onclick = () => { const p = $('password'); p.type = p.type === 'password' ? 'text' : 'password'; };
+    document.querySelectorAll('[data-provider]').forEach(b => b.onclick = async () => {
+      try { await auth.signInWithProvider(b.dataset.provider); } catch (e) { $('err').textContent = e.message; }
+    });
+
+    $('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = $('email').value.trim(), pw = $('password').value, name = $('name').value.trim();
+      const err = $('err'); err.className = 'err'; err.textContent = '';
+      if (mode !== 'update' && !/^\S+@\S+\.\S+$/.test(email)) return err.textContent = 'Inserisci un indirizzo email valido.';
+      if (mode !== 'reset' && pw.length < 6) return err.textContent = 'La password deve avere almeno 6 caratteri.';
+      const btn = $('submit'); btn.disabled = true; const old = btn.textContent; btn.innerHTML = '<span class="spinner"></span>';
+      try {
+        if (mode === 'login') { await auth.signIn(email, pw); location.href = 'app.html'; }
+        else if (mode === 'signup') {
+          const r = await auth.signUp(email, pw, name);
+          if (r.needsConfirm) { err.className = 'ok'; err.textContent = 'Controlla la tua email e clicca il link di conferma per attivare l\'account.'; }
+          else location.href = 'app.html';
+        } else if (mode === 'reset') {
+          await auth.resetPassword(email); err.className = 'ok'; err.textContent = 'Se l\'email esiste riceverai un link per reimpostare la password.';
+        } else if (mode === 'update') {
+          await auth.updatePassword(pw); location.href = 'app.html';
+        }
+      } catch (ex) { err.textContent = ex.message || String(ex); }
+      finally { btn.disabled = false; btn.textContent = old; }
+    });
+  </script>
+</body>
+</html>

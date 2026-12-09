@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AM-GenER · Studio</title>
+  <script>/* tema prima del primo disegno, per evitare lampi */(function(){try{var p=localStorage.getItem('amg_theme')||'system';document.documentElement.dataset.theme=p==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <!-- Caricamento -->
+  <div id="boot" class="boot">
+    <div class="boot-card">
+      <span class="logo-mark big"></span>
+      <b>AM-<span class="grad-text">GenER</span></b>
+      <span class="boot-msg" id="bootMsg">Preparazione workspace…</span>
+      <div class="boot-bar"><i></i></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dash" class="dash" hidden>
+    <div class="bg-grid"></div>
+    <header class="dash-top">
+      <a class="brand" href="index.html"><span class="logo-mark"></span><span>AM-<b>GenER</b></span></a>
+      <div class="dash-search"><span data-icon="search"></span><input id="dashSearch" placeholder="Cerca nei tuoi progetti…" /></div>
+      <div class="dash-actions">
+        <button class="btn btn-primary" id="dashNew"><span data-icon="plus"></span>Nuovo progetto</button>
+        <button class="icon-btn theme-btn" type="button"></button>
+        <button class="user-btn" id="userBtn"><span class="avatar" id="avatar">?</span></button>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <section class="dash-hero">
+        <div>
+          <span class="eyebrow">ER Modeling Studio</span>
+          <h1 id="hello">Ciao 👋</h1>
+          <p>Descrivi il database che hai in mente: AM-GenER crea il diagramma ER per te.</p>
+        </div>
+        <form class="ai-bar" id="dashAi">
+          <span data-icon="sparkle"></span>
+          <input id="dashAiInput" placeholder="Es. gestionale di una palestra con iscritti, corsi, istruttori e abbonamenti…" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">Genera ER</button>
+        </form>
+      </section>
+
+      <section class="quick">
+        <button class="qa" data-qa="blank"><span class="qa-i c" data-icon="plus"></span><b>Progetto vuoto</b><span>Canvas ER, explorer e versioni pronti</span></button>
+        <button class="qa" data-qa="sql"><span class="qa-i v" data-icon="sql"></span><b>Importa SQL</b><span>Reverse engineering da CREATE TABLE</span></button>
+        <button class="qa" data-qa="open"><span class="qa-i c" data-icon="upload"></span><b>Apri file</b><span>Progetto .amger o schema .erschema</span></button>
+        <button class="qa" data-qa="tpl"><span class="qa-i v" data-icon="template"></span><b>Da template</b><span>Parti da un esempio completo</span></button>
+      </section>
+
+      <section>
+        <div class="sec-row"><h2>Template</h2></div>
+        <div class="tpl-row" id="tplRow"></div>
+      </section>
+
+      <section>
+        <div class="sec-row">
+          <h2>I tuoi progetti <span class="count" id="projCount"></span></h2>
+          <div class="seg" id="projFilter"><button class="on" data-f="all">Tutti</button><button data-f="star">Preferiti</button></div>
+        </div>
+        <div class="proj-grid" id="projGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- WORKSPACE -->
+  <div id="ws" class="ws" hidden>
+    <header class="ws-top">
+      <div class="ws-left">
+        <button class="icon-btn" id="wsBack" title="Tutti i progetti"><span data-icon="back"></span></button>
+        <span class="logo-mark sm"></span>
+        <input class="ws-name" id="wsName" spellcheck="false" />
+        <span class="save-state" id="saveState"></span>
+      </div>
+      <button class="cmd-btn" id="cmdBtn"><span data-icon="search"></span><span>Cerca comandi, file e azioni</span><kbd>Ctrl K</kbd></button>
+      <div class="ws-right">
+        <button class="btn btn-violet btn-sm" id="aiBtn"><span data-icon="sparkle"></span>Genera con AI</button>
+        <button class="btn btn-sm" id="translateBtn"><span data-icon="translate"></span>Traduci</button>
+        <button class="btn btn-sm" id="exportBtn"><span data-icon="export"></span>Esporta</button>
+        <button class="btn btn-sm" id="commitBtn"><span data-icon="history"></span>Commit</button>
+        <button class="icon-btn theme-btn" type="button"></button>
+        <button class="user-btn" id="userBtn2"><span class="avatar" id="avatar2">?</span></button>
+      </div>
+    </header>
+
+    <div class="ws-body">
+      <nav class="activity">
+        <button class="on" data-panel="explorer" title="Explorer"><span data-icon="files"></span></button>
+        <button data-panel="versions" title="Versioni"><span data-icon="history"></span></button>
+        <button data-panel="templates" title="Template"><span data-icon="template"></span></button>
+        <div class="grow"></div>
+        <button data-panel="help" title="Guida e scorciatoie"><span data-icon="help"></span></button>
+      </nav>
+
+      <aside class="side" id="side">
+        <div class="side-panel" data-panel="explorer">
+          <div class="side-head"><b>EXPLORER</b>
+            <div>
+              <button class="icon-btn sm" data-new="erschema" title="Nuovo schema"><span data-icon="schema"></span></button>
+              <button class="icon-btn sm" data-new="sql" title="Nuovo SQL"><span data-icon="sql"></span></button>
+              <button class="icon-btn sm" data-new="txt" title="Nuova nota"><span data-icon="note"></span></button>
+              <button class="icon-btn sm" data-new="folder" title="Nuova cartella"><span data-icon="folder"></span></button>
+            </div>
+          </div>
+          <div class="side-sub" id="projSub"></div>
+          <div class="tree" id="tree"></div>
+        </div>
+        <div class="side-panel" data-panel="versions" hidden>
+          <div class="side-head"><b>VERSIONI</b></div>
+          <form class="commit-box" id="commitForm">
+            <input class="input" id="commitMsg" placeholder="Messaggio (es. aggiunte entità ordine)" />
+            <button class="btn btn-primary btn-sm" type="submit"><span data-icon="check"></span>Commit snapshot</button>
+          </form>
+          <div class="ver-list" id="verList"></div>
+        </div>
+        <div class="side-panel" data-panel="templates" hidden>
+          <div class="side-head"><b>TEMPLATE</b></div>
+          <p class="side-note">Aggiungi un esempio come nuovo schema del progetto.</p>
+          <div class="side-tpls" id="sideTpls"></div>
+        </div>
+        <div class="side-panel" data-panel="help" hidden>
+          <div class="side-head"><b>GUIDA</b></div>
+          <div class="help" id="helpPanel"></div>
+        </div>
+      </aside>
+      <div class="side-resizer" id="sideResizer"></div>
+
+      <section class="main">
+        <div class="tabs" id="tabs"></div>
+        <div class="panes" id="panes"></div>
+      </section>
+    </div>
+
+    <footer class="status">
+      <span id="stCloud"></span>
+      <span id="stFile"></span>
+      <span id="stCounts"></span>
+      <span class="grow"></span>
+      <span id="stZoom"></span>
+      <span>AM-GenER v1.0</span>
+    </footer>
+  </div>
+
+  <div id="toasts"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
