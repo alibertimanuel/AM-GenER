@@ -1,93 +1,50 @@
-# AM-GenER · AI-Powered ER Diagram Generator
+<p align="center">
+  <img src="assets/banner.jpg" alt="AM-GenER · AI-Powered ER Diagram Generator" width="100%" />
+</p>
 
-Studio web per progettare basi di dati con il modello **Entità-Relazione** (notazione Chen):
-disegna o genera con l'AI il diagramma, traducilo in **schema logico** e **SQL**
-(PostgreSQL / MySQL / SQLite) e salva tutto nel tuo **cloud personale** su Supabase.
+<h1 align="center">AM-GenER</h1>
+<p align="center"><b>AI-Powered ER Diagram Generator</b> · progetta database con il modello Entità-Relazione, dal diagramma al codice SQL</p>
+
+<p align="center">
+  <a href="https://alibertimanuel.github.io/AM-GenER/"><b>🚀 Apri il sito</b></a> ·
+  <a href="#funzionalità">Funzionalità</a> ·
+  <a href="#come-si-usa">Come si usa</a> ·
+  <a href="#installazione-e-configurazione">Installazione</a>
+</p>
+
+---
+
+**AM-GenER** è uno studio web per progettare basi di dati con il modello **Entità-Relazione** in notazione Chen.
+Disegni il diagramma (o lo fai generare da una descrizione in italiano), lo traduci in **schema logico** e
+**SQL** per PostgreSQL, MySQL o SQLite, e ritrovi tutto nel tuo **cloud personale**: ogni utente ha il suo account
+e vede solo i propri progetti.
 
 ## Funzionalità
 
-- **Account e cloud**: registrazione/login (email + password, opzionale Google/GitHub), recupero password.
-  Ogni progetto viene salvato automaticamente su Supabase: rientri da qualsiasi dispositivo e ritrovi tutti i tuoi ER.
-- **Dashboard**: elenco progetti con anteprima, ricerca, preferiti, rinomina, duplica, esporta, elimina.
-- **Workspace** in stile IDE: Explorer con cartelle (drag & drop), tab, file `.erschema`, `.sql`, `.txt`.
-- **Canvas Chen**: entità, entità deboli, relazioni (anche n-arie e ricorsive con ruoli), attributi
-  (identificatori, opzionali, multivalore, composti), partecipazioni identificanti, generalizzazioni (t/p, e/o).
-  Zoom, pan, selezione multipla, snap alla griglia, annulla/ripeti, duplica, auto-layout, menu contestuale.
-- **Pannello Codice bidirezionale**: scrivi lo schema in un linguaggio testuale e il canvas si aggiorna (e viceversa).
-- **Traduci**: schema logico + DDL SQL con chiavi esterne, tabelle ponte, attributi multivalore, gerarchie,
-  vincoli circolari risolti con `ALTER TABLE`.
-- **Reverse engineering**: da `CREATE TABLE` a diagramma ER (riconosce tabelle ponte ed entità deboli).
-- **Genera con AI**: descrivi il dominio in italiano e ottieni il diagramma (Edge Function con Claude).
-  Senza AI configurata usa il template più vicino alla richiesta.
-- **Versioni**: commit di snapshot, ripristino (con backup automatico), download.
-- **Export**: PNG, SVG (tema scuro/chiaro), SQL, codice `.amg`, `.erschema`, progetto completo `.amger`.
-- **Palette comandi** (`Ctrl K`) e scorciatoie da tastiera.
+| | |
+|---|---|
+| 👤 **Account personali** | Registrazione e accesso con email e password (su Supabase). Ognuno vede solo i propri progetti. |
+| ☁️ **Cloud** | Salvataggio automatico mentre lavori: rientri da qualsiasi computer e ritrovi tutti i tuoi ER. |
+| 🧩 **Canvas Chen completo** | Entità, entità deboli, relazioni (anche n-arie e ricorsive con ruoli), attributi identificatori, opzionali, multivalore e composti, gerarchie ISA (totale/parziale, esclusiva/sovrapposta). |
+| ⌨️ **Pannello Codice** | Scrivi lo schema come testo e il diagramma si aggiorna, e viceversa. |
+| 🔁 **Traduci** | Schema logico + `CREATE TABLE` con chiavi esterne, tabelle ponte, attributi multivalore e gerarchie. |
+| ↩️ **Reverse engineering** | Incolli del codice SQL e ottieni il diagramma ER. |
+| ✨ **Genera con AI** | Descrivi il dominio in italiano e ottieni il diagramma (con Claude, opzionale). |
+| 🕓 **Versioni** | Commit di snapshot del progetto e ripristino con backup automatico. |
+| 📤 **Export** | PNG, SVG, SQL, codice `.amg`, schema `.erschema`, progetto completo `.amger`. |
+| 🌗 **Tema chiaro / scuro** | Scegli tu, oppure "automatico" come il sistema. La scelta si salva nell'account. |
+| ⚡ **Comodità** | Explorer con cartelle e tab in stile IDE, palette comandi `Ctrl K`, scorciatoie, auto-layout, 6 template pronti. |
 
-## Struttura
+## Come si usa
 
-```
-index.html          landing page
-auth.html           accesso / registrazione / recupero password
-app.html            dashboard + workspace
-css/                base.css (design system), landing.css, app.css
-js/config.js        ← QUI vanno URL e chiave di Supabase
-js/store.js         dati: Supabase oppure localStorage (modalità demo)
-js/app.js           logica dell'applicazione
-js/er/              canvas.js, dsl.js, translate.js, reverse.js, layout.js, templates.js
-supabase/schema.sql tabelle + sicurezza (RLS)
-supabase/functions/generate-er/   Edge Function per l'AI
-assets/             logo e banner
-```
+1. Vai su **https://alibertimanuel.github.io/AM-GenER/** e premi **Inizia gratis** per creare il tuo account.
+2. Dalla dashboard crea un **progetto vuoto**, parti da un **template** o scrivi cosa ti serve nella barra **Genera ER**.
+3. Nel canvas usa la barra degli strumenti a sinistra: **Entità** (`E`), **Relazione** (`R`), **Attributo** (`A`),
+   **Collega** (`C`, trascina da un'entità all'altra), **ISA** (`G`). Clicca su una cardinalità per cambiarla.
+4. Premi **Traduci** (`T`) per vedere schema logico e SQL, oppure **Esporta** per scaricare immagine o codice.
+5. Il progetto si salva da solo. Con **Commit** fissi una versione a cui puoi tornare.
 
-È un sito **statico**, senza build: si può pubblicare così com'è su GitHub Pages, Netlify, Vercel, Cloudflare Pages…
-
-## Prova in locale
-
-Senza configurare nulla il sito parte in **modalità demo** (account e progetti salvati solo nel browser):
-
-```powershell
-python -m http.server 8080
-```
-
-poi apri http://localhost:8080 (serve un server: aprendo il file con doppio clic i moduli JS non si caricano).
-
-## Collegare Supabase (cloud vero)
-
-1. Crea un progetto gratuito su [supabase.com](https://supabase.com).
-2. **SQL Editor → New query**: incolla tutto il contenuto di `supabase/schema.sql` e premi **Run**.
-   Crea le tabelle `profiles`, `projects`, `project_versions` con le policy RLS
-   (ogni utente vede e modifica solo i propri progetti).
-3. **Project Settings → API**: copia *Project URL* e *anon public key* in `js/config.js`:
-   ```js
-   export const SUPABASE_URL = 'https://xxxx.supabase.co';
-   export const SUPABASE_ANON_KEY = 'eyJhbGciOi...';
-   ```
-   La anon key è pubblica per design: la protezione dei dati la fanno le policy RLS.
-4. **Authentication → URL Configuration**: imposta *Site URL* con l'indirizzo del tuo sito
-   (es. `https://tuonome.github.io/am-gener/`) e aggiungi tra i *Redirect URLs*
-   `.../app.html` e `.../auth.html` (servono per conferma email, recupero password e login social).
-5. (Opzionale) **Authentication → Providers**: abilita Google e/o GitHub per i pulsanti di login social.
-   Se non li abiliti, nascondi i pulsanti rimuovendo il blocco `socialWrap` in `auth.html`.
-
-Di default Supabase chiede la **conferma email** alla registrazione: l'utente riceve un link e poi può accedere.
-Puoi disattivarla in *Authentication → Providers → Email*.
-
-## Attivare la generazione con AI (opzionale)
-
-La chiave dell'AI resta sul server, dentro una Edge Function di Supabase:
-
-```powershell
-npm install -g supabase
-supabase login
-supabase link --project-ref IL_TUO_PROJECT_REF
-supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
-supabase functions deploy generate-er
-```
-
-La funzione usa il modello `claude-opus-5-5` e restituisce lo schema nel linguaggio del pannello Codice.
-Per default Supabase richiede un utente autenticato per invocarla, quindi solo chi ha un account può usarla.
-
-## Linguaggio del pannello Codice
+### Linguaggio del pannello Codice
 
 ```
 # * identificatore   ? opzionale   + multivalore
@@ -108,7 +65,7 @@ relation Segue (Cliente:fan 0..N, Cliente:idolo 0..N)
 isa Persona -> Studente, Docente (total, exclusive)
 ```
 
-## Scorciatoie
+### Scorciatoie
 
 | Azione | Tasti |
 |---|---|
@@ -119,3 +76,69 @@ isa Persona -> Studente, Docente (total, exclusive)
 | Duplica / Elimina | `Ctrl D` / `Canc` |
 | Adatta vista / Traduci | `F` / `T` |
 | Salva / Comandi | `Ctrl S` / `Ctrl K` |
+
+## Installazione e configurazione
+
+È un sito **statico**, senza build: HTML, CSS e JavaScript (moduli ES). Il backend è [Supabase](https://supabase.com).
+
+### Struttura
+
+```
+index.html          landing page
+auth.html           accesso e registrazione
+app.html            dashboard + editor
+css/                base.css (stile e temi), landing.css, app.css
+js/config.js        URL e chiave pubblica di Supabase
+js/store.js         dati: Supabase oppure localStorage (modalità demo)
+js/theme.js         tema chiaro / scuro / automatico
+js/app.js           logica dell'applicazione
+js/er/              canvas, linguaggio, traduzione SQL, reverse engineering, layout, template
+supabase/           schema del database, correzioni e funzione AI
+assets/             logo e banner
+```
+
+### Prova in locale
+
+```powershell
+python -m http.server 8080
+```
+
+Poi apri http://localhost:8080. Se `js/config.js` è vuoto il sito parte in **modalità demo**:
+account e progetti restano solo nel browser.
+
+### Collegare un progetto Supabase
+
+1. Crea un progetto gratuito su [supabase.com](https://supabase.com).
+2. **SQL Editor → New query**: incolla `supabase/schema.sql` e premi **Run**. Crea le tabelle
+   `profiles`, `projects` e `project_versions` con le regole RLS (ogni utente accede solo ai propri dati).
+   Se il database era stato creato con una versione precedente dello schema, esegui anche
+   `supabase/fix-versions-policy.sql`.
+3. **Project Settings → API Keys**: copia *Project URL* e *Publishable key* in `js/config.js`.
+   La chiave publishable è pubblica per design. **Non inserire mai** la secret / service_role key.
+4. **Authentication → Sign In / Providers → Email**: con indirizzi istituzionali conviene disattivare
+   **Confirm email**, perché le mail di conferma non arriverebbero.
+5. **Authentication → URL Configuration**: imposta come *Site URL* l'indirizzo del sito.
+6. (Opzionale) Abilita Google o GitHub tra i provider: i pulsanti di accesso compaiono da soli.
+
+### Pubblicare su GitHub Pages
+
+**Settings → Pages → Deploy from a branch → `main` / `(root)` → Save.**
+Ogni `git push` su `main` aggiorna il sito in circa un minuto.
+
+### Generazione con AI (opzionale)
+
+La chiave dell'AI resta sul server, in una Edge Function di Supabase:
+
+```powershell
+npm install -g supabase
+supabase login
+supabase link --project-ref IL_TUO_PROJECT_REF
+supabase secrets set ANTHROPIC_API_KEY=la-tua-chiave
+supabase functions deploy generate-er
+```
+
+Senza la funzione, **Genera con AI** sceglie il template più vicino alla descrizione.
+
+---
+
+<p align="center">Realizzato da <b>Manuel Aliberti</b> · AM-GenER</p>
